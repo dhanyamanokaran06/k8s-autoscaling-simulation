@@ -1,0 +1,19 @@
+1. docker build -t dhanya19/myapp:v1 .
+2. docker login
+docker push dhanya19/myapp:v1
+3. minikube start
+4. kubectl apply -f .\manifests\app-deployment.yaml
+5. kubectl get service
+6. kubectl apply -f .\manifests\hpa.yaml
+7. kubectl get hpa
+8. kubectl get pods -w
+kubectl get hpa -w
+9. locust -f traffic_simulation/locustfile.py \
+--headless \
+-u 100 \
+-r 10 \
+-t 1m \
+--host http://127.0.0.1:<NodePort> \
+--html results/locust_report.html
+<nodePort> ---> 32266
+80:32266
